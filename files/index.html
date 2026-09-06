@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>James Ohouman — Développeur Front-End & UX Designer</title>
+  <meta name="description" content="Portfolio de James Ohouman, développeur front-end et UX designer en reconversion. De la maquette au code.">
+  <meta name="theme-color" content="#0a121c">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="James Ohouman — Développeur Front-End & UX Designer">
+  <meta property="og:description" content="Portfolio de James Ohouman, développeur front-end et UX designer en reconversion. De la maquette au code.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <link rel="alternate" hreflang="fr" href="./index.html">
+  <link rel="alternate" hreflang="en" href="./en/index.html">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#top" class="skip-link">Aller au contenu</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="logo">James Ohouman</a>
+
+      <nav class="main-nav" id="main-nav">
+        <a href="#projets" class="nav-link">Projets</a>
+        <a href="#a-propos" class="nav-link">À propos</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="assets/cv-James-ohouman.pdf" class="btn btn-ghost" download>Télécharger CV</a>
+        <div class="lang-switch" role="group" aria-label="Choix de la langue">
+          <a href="./index.html" aria-current="true">FR</a>
+          <span class="divider">/</span>
+          <a href="./en/index.html">EN</a>
+        </div>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-inner corner-marks">
+          <h1 class="hero-title">Développeur Front-End &amp; UX Designer</h1>
+          <p class="hero-sub">De la maquette au code.</p>
+          <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projets">
+      <div class="wrap">
+        <h2 class="section-title">Projets</h2>
+
+        <div class="project-grid">
+
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/images/spotify-redesign-mockup.jpg" alt="Capture du redesign Spotify, mode après" loading="lazy">
+            </div>
+            <div class="project-body">
+              <p class="project-category">UX/UI Design + Prototype interactif</p>
+              <h3 class="project-title">Redesign Spotify</h3>
+              <p class="project-desc">Concept de redesign construit autour de quatre problèmes réellement remontés par les utilisateurs de Spotify (2025-2026) : panneau « En cours de lecture » intrusif, contraste des paroles, accueil encombré par les podcasts. Prototype interactif avant/après, personae, et étude de cas alignée sur le référentiel RNCP41694.</p>
+              <ul class="tech-list">
+                <li>UX Research</li><li>Accessibilité</li><li>HTML/CSS/JS</li>
+              </ul>
+              <a href="case-study-spotify.html" class="project-link">Voir l'étude de cas</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/images/franprix-mockup.jpg" alt="Maquette de redesign du logiciel de caisse Franprix" loading="lazy">
+            </div>
+            <div class="project-body">
+              <p class="project-category">UX/UI Design + Prototype</p>
+              <h3 class="project-title">Redesign Logiciel de Caisse</h3>
+              <p class="project-desc">Conception complète d'une interface de caisse optimisée basée sur mon expérience en grande distribution. Maquettes Figma, prototypage interactif, et analyse des parcours utilisateurs.</p>
+              <ul class="tech-list">
+                <li>Figma</li><li>Adobe XD</li><li>UX Research</li>
+              </ul>
+              <span class="project-pending">Étude de cas bientôt disponible</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/images/weather-dashboard.jpg" alt="Capture du dashboard météo" loading="lazy">
+            </div>
+            <div class="project-body">
+              <p class="project-category">Développement Front-End</p>
+              <h3 class="project-title">Weather Dashboard</h3>
+              <p class="project-desc">Application web responsive affichant les données météo en temps réel via une API publique. Gestion des erreurs, géolocalisation, et design adaptatif.</p>
+              <ul class="tech-list">
+                <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>API Fetch</li>
+              </ul>
+              <a href="../skyline-weather-dashboard/index.html" class="project-link" target="_blank" rel="noopener">Voir le projet</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/images/stage-onad.jpg" alt="Capture du stage chez ONAD" loading="lazy">
+            </div>
+            <div class="project-body">
+              <p class="project-category">Intégration Web &amp; Développement</p>
+              <h3 class="project-title">Stage &amp; Projets Scolaires</h3>
+              <p class="project-desc">Intégration web responsive réalisée en stage chez ONAD (Côte d'Ivoire). Projets scolaires variés incluant du développement web et des jeux sur Unity.</p>
+              <ul class="tech-list">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Unity</li><li>C#</li>
+              </ul>
+              <a href="projets-scolaires-stage.html" class="project-link" target="_blank" rel="noopener">Voir les projets</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="a-propos">
+      <div class="wrap about-inner">
+        <div class="about-media corner-marks">
+          <img src="assets/images/avatar.jpg" alt="Photo de James Ohouman" loading="lazy">
+        </div>
+        <div class="about-content">
+          <h2 class="section-title">À propos</h2>
+          <p class="about-text">
+            Étudiant en 3<sup>e</sup> année EVMAN (Études Visuelles, Médias et Art Numérique)
+            à l'Université Gustave Eiffel, je combine une sensibilité UX/UI affirmée
+            avec des compétences croissantes en développement front-end.
+          </p>
+          <p class="about-text">
+            Mon parcours atypique — du design à la caisse, du code à la caisse —
+            me donne une vision unique : je conçois des interfaces que je sais
+            ensuite intégrer et faire vivre.
+          </p>
+          <p class="about-text">
+            Actuellement en reconversion vers le développement web via The Odin Project
+            et des formations autonomes, je recherche une alternance en développement
+            front-end ou fullstack pour octobre 2026.
+          </p>
+
+          <p class="group-label">Compétences</p>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Figma</span>
+            <span class="tag">Adobe XD</span>
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">Responsive Design</span>
+            <span class="tag">UI/UX</span>
+            <span class="tag">Python (bases)</span>
+          </div>
+
+          <p class="group-label">Outils</p>
+          <div class="tools">
+            <span class="tool">Figma</span>
+            <span class="tool">Adobe XD</span>
+            <span class="tool">VS Code</span>
+            <span class="tool">Git</span>
+            <span class="tool">Unity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2 class="section-title">Disponible pour alternance</h2>
+        <p class="contact-sub">Alternance 4 jours entreprise / 1 jour école — Octobre 2026</p>
+
+        <div class="contact-grid">
+          <a href="mailto:james.ohouman@gmail.com" class="contact-card">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">james.ohouman@gmail.com</span>
+          </a>
+          <a href="https://linkedin.com/in/jamesohouman" class="contact-card" target="_blank" rel="noopener">
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">linkedin.com/in/jamesohouman</span>
+          </a>
+          <a href="https://github.com/jamesohouman" class="contact-card" target="_blank" rel="noopener">
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">github.com/jamesohouman</span>
+          </a>
+          <div class="contact-card contact-card-static">
+            <span class="contact-label">Localisation</span>
+            <span class="contact-value">Carrières-sous-Poissy, 78</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 — James Ohouman</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School projects & internship — James Ohouman</title>
+  <meta name="description" content="School projects and internship work by James Ohouman, including Snake, Tic-Tac-Toe, Game of Life, Flappy Bird and web integration project.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0a121c;
+      --ink-raised: #111c2c;
+      --paper: #f2f4f8;
+      --paper-dim: #b3bdcf;
+      --paper-faint: #73819a;
+      --brass: #d3ac3e;
+      --line: rgba(242, 244, 248, 0.12);
+      --radius: 4px;
+      --max-width: 1120px;
+      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10, 18, 28, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 4.25rem; gap: 1rem;
+    }
+    .logo {
+      font-weight: 600; letter-spacing: -0.01em;
+      color: var(--paper);
+    }
+    .nav {
+      display: flex; align-items: center; gap: 1.25rem;
+    }
+    .nav-link {
+      color: var(--paper-dim);
+      font-size: 0.95rem;
+    }
+    .nav-link:hover { color: var(--paper); }
+    .lang-switch {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-family: var(--font-mono); font-size: 0.8rem;
+    }
+    .lang-switch a { color: var(--paper-dim); }
+    .lang-switch a[aria-current="true"] { color: var(--brass); }
+    .divider { color: var(--paper-faint); }
+    .page-shell { padding: 4rem 0 5rem; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      color: var(--brass);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 0.75rem;
+    }
+    h1 {
+      margin: 0 0 1.5rem;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .intro {
+      max-width: 720px;
+      color: var(--paper-dim);
+      margin-bottom: 2.75rem;
+      font-size: 1.05rem;
+    }
+    .section-block {
+      background: var(--ink-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .section-head {
+      padding: 1.5rem 1.5rem 0.4rem;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+    .project-card {
+      background: #0f1a2a;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+    .project-preview {
+      display: block;
+      width: 100%;
+      margin-bottom: 1rem;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .project-preview img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .project-card .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--brass);
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .project-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.2rem;
+    }
+    .project-card p {
+      margin: 0 0 1rem;
+      color: var(--paper-dim);
+      font-size: 0.92rem;
+    }
+    .project-meta {
+      display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .project-meta span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--paper-faint);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.2rem 0.5rem;
+    }
+    .placeholder {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--paper-faint);
+    }
+    .placeholder::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--paper-faint);
+    }
+    .project-link {
+      color: var(--brass); font-weight: 600; font-size: 0.9rem;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--paper-dim);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+    .back-link:hover { color: var(--paper); }
+    @media (max-width: 767px) {
+      .nav { gap: 0.7rem; }
+      .nav-link { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="../index.html" class="logo">James Ohouman</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <a href="../projets-scolaires-stage.html">FR</a>
+          <span class="divider">/</span>
+          <a href="./projets-scolaires-stage.html" aria-current="true">EN</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="wrap">
+      <p class="eyebrow">Portfolio / Projects</p>
+      <h1>School projects &amp; internship</h1>
+      <p class="intro">This is an overview of the projects I completed during my studies and the web integration project from my internship. Each item reflects my progression in web development, UX, and game logic.</p>
+
+      <section class="section-block" aria-labelledby="school-projects">
+        <div class="section-head">
+          <h2 id="school-projects">1. School projects</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-preview"><img src="../assets/images/snake-preview.png" alt="Snake game preview" loading="lazy"></div>
+            <span class="tag">Web game</span>
+            <h3>Snake Game</h3>
+            <p>Classic snake game with scoring, collision handling, and simple game loop mechanics.</p>
+            <div class="project-meta">
+              <span>JavaScript</span>
+              <span>Canvas</span>
+              <span>Game loop</span>
+            </div>
+            <a href="../snake.html" class="project-link" target="_blank" rel="noopener">View project</a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview"><img src="../assets/images/tic-tac-toe-preview.png" alt="Tic-Tac-Toe game preview" loading="lazy"></div>
+            <span class="tag">Web game</span>
+            <h3>Tic-Tac-Toe</h3>
+            <p>Local two-player Tic-Tac-Toe with turn-based logic and win detection.</p>
+            <div class="project-meta">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JS</span>
+            </div>
+            <a href="../tic_tac_toe.html" class="project-link" target="_blank" rel="noopener">View project</a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview"><img src="../assets/images/game-of-life-preview.png" alt="Game of Life simulation preview" loading="lazy"></div>
+            <span class="tag">Web simulation</span>
+            <h3>Game of Life</h3>
+            <p>Cellular automaton simulation with generation rules and visual iteration.</p>
+            <div class="project-meta">
+              <span>Algorithm</span>
+              <span>Grid</span>
+              <span>UI</span>
+            </div>
+            <a href="../game_of_life.html" class="project-link" target="_blank" rel="noopener">View project</a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview"><img src="../assets/images/flappy-bird-preview.png" alt="Flappy Bird game preview" loading="lazy"></div>
+            <span class="tag">Web game</span>
+            <h3>Flappy Bird Clone</h3>
+            <p>Clone of the famous Flappy Bird with jump physics, generated obstacles and score tracking.</p>
+            <div class="project-meta">
+              <span>Physics</span>
+              <span>Animation</span>
+              <span>Game dev</span>
+            </div>
+            <a href="../flappy_bird.html" class="project-link" target="_blank" rel="noopener">View project</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="internship-projects">
+        <div class="section-head">
+          <h2 id="internship-projects">2. Internship</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-preview"><img src="../assets/images/pagemv-preview.png" alt="PAGEMV web integration project preview" loading="lazy"></div>
+            <span class="tag">Web integration</span>
+            <h3>Web integration project</h3>
+            <p>Visual redesign and structure inspired by the ONAD website, including responsive navigation, content sections and layout composition.</p>
+            <div class="project-meta">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>UI/UX</span>
+            </div>
+            <a href="../pagemv_fusion.html" class="project-link" target="_blank" rel="noopener">View project</a>
+          </article>
+        </div>
+      </section>
+
+      <a href="../index.html" class="back-link">← Back to portfolio</a>
+    </div>
+  </main>
+</body>
+</html>

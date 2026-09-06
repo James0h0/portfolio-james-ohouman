@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projets scolaires & stage — James Ohouman</title>
+  <meta name="description" content="Projets scolaires et stage de James Ohouman. Snake, Tic-Tac-Toe, Game of Life, Flappy Bird et intégration web ONAD.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0a121c;
+      --ink-raised: #111c2c;
+      --paper: #f2f4f8;
+      --paper-dim: #b3bdcf;
+      --paper-faint: #73819a;
+      --brass: #d3ac3e;
+      --line: rgba(242, 244, 248, 0.12);
+      --radius: 4px;
+      --max-width: 1120px;
+      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10, 18, 28, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 4.25rem; gap: 1rem;
+    }
+    .logo {
+      font-weight: 600; letter-spacing: -0.01em;
+      color: var(--paper);
+    }
+    .nav {
+      display: flex; align-items: center; gap: 1.25rem;
+    }
+    .nav-link {
+      color: var(--paper-dim);
+      font-size: 0.95rem;
+    }
+    .nav-link:hover { color: var(--paper); }
+    .lang-switch {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-family: var(--font-mono); font-size: 0.8rem;
+    }
+    .lang-switch a { color: var(--paper-dim); }
+    .lang-switch a[aria-current="true"] { color: var(--brass); }
+    .divider { color: var(--paper-faint); }
+    .page-shell { padding: 4rem 0 5rem; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      color: var(--brass);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 0.75rem;
+    }
+    h1 {
+      margin: 0 0 1.5rem;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .intro {
+      max-width: 720px;
+      color: var(--paper-dim);
+      margin-bottom: 2.75rem;
+      font-size: 1.05rem;
+    }
+    .section-block {
+      background: var(--ink-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .section-head {
+      padding: 1.5rem 1.5rem 0.4rem;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+    .project-card {
+      background: #0f1a2a;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+    .preview-placeholder {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-height: 170px;
+      margin-bottom: 1rem;
+      border: 1px dashed rgba(211, 172, 62, 0.5);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(211, 172, 62, 0.08), rgba(255, 255, 255, 0.02)),
+        rgba(10, 18, 28, 0.8);
+      color: var(--paper-dim);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .preview-placeholder span {
+      padding: 0.5rem 0.7rem;
+      border: 1px solid rgba(211, 172, 62, 0.35);
+      border-radius: 999px;
+      background: rgba(211, 172, 62, 0.04);
+    }
+    .project-card .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--brass);
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .project-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.2rem;
+    }
+    .project-card p {
+      margin: 0 0 1rem;
+      color: var(--paper-dim);
+      font-size: 0.92rem;
+    }
+    .project-meta {
+      display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .project-meta span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--paper-faint);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.2rem 0.5rem;
+    }
+    .placeholder {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--paper-faint);
+    }
+    .placeholder::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--paper-faint);
+    }
+    .project-link {
+      color: var(--brass); font-weight: 600; font-size: 0.9rem;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--paper-dim);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+    .back-link:hover { color: var(--paper); }
+    @media (max-width: 767px) {
+      .nav { gap: 0.7rem; }
+      .nav-link { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="logo">James Ohouman</a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <div class="lang-switch" role="group" aria-label="Choix de la langue">
+          <a href="./projets-scolaires-stage.html" aria-current="true">FR</a>
+          <span class="divider">/</span>
+          <a href="./en/projets-scolaires-stage.html">EN</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="wrap">
+      <p class="eyebrow">Portfolio / Projets</p>
+      <h1>Projets scolaires &amp; stage</h1>
+      <p class="intro">Voici une vue d’ensemble des projets réalisés pendant mes études ainsi que le projet d’intégration web effectué en stage. Chaque élément est présenté comme un point de départ pour approfondir les compétences en développement web, UX et logique de jeu.</p>
+
+      <section class="section-block" aria-labelledby="projets-scolaires">
+        <div class="section-head">
+          <h2 id="projets-scolaires">1. Projets scolaires</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="preview-placeholder"><span>Preview</span></div>
+            <span class="tag">Placeholder</span>
+            <h3>Snake Game</h3>
+            <p>Mini-jeu de type Snake avec gestion du score, collisions et boucles de jeu simples.</p>
+            <div class="project-meta">
+              <span>JavaScript</span>
+              <span>Canvas</span>
+              <span>Game loop</span>
+            </div>
+            <span class="placeholder">À venir</span>
+          </article>
+
+          <article class="project-card">
+            <div class="preview-placeholder"><span>Preview</span></div>
+            <span class="tag">Placeholder</span>
+            <h3>Tic-Tac-Toe</h3>
+            <p>Jeu de morpion en version local, avec alternance des joueurs et détection de victoire.</p>
+            <div class="project-meta">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JS</span>
+            </div>
+            <span class="placeholder">À venir</span>
+          </article>
+
+          <article class="project-card">
+            <div class="preview-placeholder"><span>Preview</span></div>
+            <span class="tag">Placeholder</span>
+            <h3>Game of Life</h3>
+            <p>Simulation de cellules automatiques avec règles de naissance, survie et itérations visuelles.</p>
+            <div class="project-meta">
+              <span>Algorithm</span>
+              <span>Grid</span>
+              <span>UI</span>
+            </div>
+            <span class="placeholder">À venir</span>
+          </article>
+
+          <article class="project-card">
+            <div class="preview-placeholder"><span>Preview</span></div>
+            <span class="tag">Placeholder</span>
+            <h3>Flappy Bird Clone</h3>
+            <p>Clone du jeu Flappy Bird avec physique de saut, obstacles générés dynamiquement et score.</p>
+            <div class="project-meta">
+              <span>Physics</span>
+              <span>Animation</span>
+              <span>Game dev</span>
+            </div>
+            <span class="placeholder">À venir</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="montages-photo">
+        <div class="section-head">
+          <h2 id="montages-photo">2. Montages photo</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="preview-placeholder"><span>Preview</span></div>
+            <span class="tag">Placeholder</span>
+            <h3>Montage photo n°1</h3>
+            <p>Exercice de composition/retouche photo réalisé en cours (Photoshop).</p>
+            <div class="project-meta">
+              <span>Photoshop</span>
+              <span>Retouche</span>
+            </div>
+            <span class="placeholder">À venir</span>
+          </article>
+
+          <article class="project-card">
+            <div class="preview-placeholder"><span>Preview</span></div>
+            <span class="tag">Placeholder</span>
+            <h3>Montage photo n°2</h3>
+            <p>Exercice de composition/retouche photo réalisé en cours (Photoshop).</p>
+            <div class="project-meta">
+              <span>Photoshop</span>
+              <span>Retouche</span>
+            </div>
+            <span class="placeholder">À venir</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="projets-stage">
+        <div class="section-head">
+          <h2 id="projets-stage">3. Stage</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="preview-placeholder"><span>Preview</span></div>
+            <span class="tag">Intégration web</span>
+            <h3>Projet d’intégration web</h3>
+            <p>Refonte visuelle d’une interface web inspirée du site de l’ONAD, avec structure de navigation, sections de contenu et mise en page responsive.</p>
+            <div class="project-meta">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>UI/UX</span>
+            </div>
+            <a href="pagemv_fusion.html" class="project-link" target="_blank" rel="noopener">Voir le projet</a>
+          </article>
+        </div>
+      </section>
+
+      <a href="index.html" class="back-link">← Retour au portfolio</a>
+    </div>
+  </main>
+</body>
+</html>

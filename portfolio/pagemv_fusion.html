@@ -1,0 +1,985 @@
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+    #pagemv-map {
+        width: 100%;
+        height: 450px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        margin-top: 20px;
+    }
+    .pagemv-popup-content {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #333;
+    }
+    .pagemv-popup-content h3 {
+        margin: 0 0 8px 0;
+        color: #0056A3;
+        font-size: 16px;
+        font-weight: bold;
+    }
+    .pagemv-popup-content ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+    .pagemv-popup-content li {
+        margin-bottom: 4px;
+    }
+    .pagemv-status-badge {
+        display: inline-block;
+        background-color: #28a745;
+        color: white;
+        font-size: 11px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-top: 5px;
+        font-weight: bold;
+    }
+        .onad-fused-header {
+        position: sticky;
+        top: 0;
+        z-index: 2147483647;
+        background: #ffffff;
+        border-bottom: 1px solid rgba(12,59,103,0.08);
+        box-shadow: 0 2px 12px rgba(7, 37, 62, 0.06);
+        font-family: 'Open Sans', sans-serif;
+    }
+    .onad-fused-header-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 70px;
+    }
+    .onad-fused-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #0c3b67;
+    }
+    .onad-fused-brand img {
+        height: 48px;
+        width: auto;
+        display: block;
+    }
+    .onad-fused-brand span {
+        font-weight: 700;
+        font-size: 12px;
+        line-height: 1.35;
+        max-width: 190px;
+        display: block;
+        letter-spacing: 0.02em;
+    }
+    .onad-fused-nav {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .onad-fused-nav > li {
+        position: relative;
+    }
+    .onad-fused-nav > li > a {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: #0c3b67;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        padding: 24px 12px;
+        transition: color 0.2s;
+        white-space: nowrap;
+    }
+    .onad-fused-nav > li > a:hover {
+        color: #0056A3;
+    }
+    .onad-fused-nav .nav-arrow {
+        font-size: 9px;
+        opacity: 0.6;
+    }
+    .onad-fused-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #ffffff;
+        border: 1px solid rgba(12,59,103,0.1);
+        border-radius: 6px;
+        box-shadow: 0 10px 30px rgba(7, 37, 62, 0.12);
+        min-width: 200px;
+        padding: 8px 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        transition: all 0.25s ease;
+        list-style: none;
+        margin: 0;
+    }
+    .onad-fused-nav > li:hover .onad-fused-dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    .onad-fused-dropdown li a {
+        display: block;
+        padding: 10px 20px;
+        color: #0c3b67;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        border-left: 3px solid transparent;
+    }
+    .onad-fused-dropdown li a:hover {
+        background: #f5f8fc;
+        color: #0056A3;
+        border-left-color: #D4AF37;
+    }
+    .onad-fused-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .onad-fused-search {
+        color: #0c3b67;
+        font-size: 20px;
+        cursor: pointer;
+        padding: 6px;
+        transition: color 0.2s;
+    }
+    .onad-fused-search:hover {
+        color: #0056A3;
+    }
+    .onad-fused-burger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 8px;
+    }
+    .onad-fused-burger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #0c3b67;
+        border-radius: 2px;
+    }
+    @media (max-width: 1024px) {
+        .onad-fused-nav { display: none; }
+        .onad-fused-burger { display: flex; }
+    }
+</style>
+<header class="onad-fused-header">
+    <div class="onad-fused-header-inner">
+        <a href="#" class="onad-fused-brand">
+            <img src="onad-logo.jpg" alt="Logo ONAD" />
+            <span>Office National<br>de l'Assainissement<br>et du Drainage</span>
+        </a>
+
+        <ul class="onad-fused-nav">
+            <li><a href="#">Accueil</a></li>
+            <li>
+                <a href="#">Présentation <span class="nav-arrow">▼</span></a>
+                <ul class="onad-fused-dropdown">
+                    <li><a href="#">Qui sommes-nous</a></li>
+                    <li><a href="#">Missions et attributions</a></li>
+                    <li><a href="#">Organigramme</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#">Activités <span class="nav-arrow">▼</span></a>
+                <ul class="onad-fused-dropdown">
+                    <li><a href="#">Assainissement</a></li>
+                    <li><a href="#">Drainage</a></li>
+                    <li><a href="#">Gestion des déchets</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#">Projets <span class="nav-arrow">▼</span></a>
+                <ul class="onad-fused-dropdown">
+                    <li><a href="#">PADSAD</a></li>
+                    <li><a href="#">PAGEMV</a></li>
+                    <li><a href="#">PASAAU</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#">Offres <span class="nav-arrow">▼</span></a>
+                <ul class="onad-fused-dropdown">
+                    <li><a href="#">Appels d'offres</a></li>
+                    <li><a href="#">Consultations</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#">Presse & Blog <span class="nav-arrow">▼</span></a>
+                <ul class="onad-fused-dropdown">
+                    <li><a href="#">Actualités</a></li>
+                    <li><a href="#">Communiqués</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Contacts</a></li>
+        </ul>
+
+        <div class="onad-fused-actions">
+            <div class="pagemv-lang-toggle" role="group" aria-label="Language switcher">
+                <button type="button" class="active" data-lang-toggle="fr">FR</button>
+                <button type="button" data-lang-toggle="en">EN</button>
+            </div>
+            <div class="onad-fused-search" title="Rechercher">🔍</div>
+            <div class="onad-fused-burger" title="Menu">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="pagemv-hero" style="background-color: #8B6F47; padding: 80px 0 60px 0; text-align: left; position: relative;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+        <p style="color: #D4AF37; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px; font-family: 'Open Sans', sans-serif;" data-i18n-fr="OFFICE NATIONAL DE L'ASSAINISSEMENT ET DU DRAINAGE DE CÔTE D'IVOIRE" data-i18n-en="NATIONAL OFFICE FOR SANITATION AND DRAINAGE OF CÔTE D'IVOIRE">
+            OFFICE NATIONAL DE L'ASSAINISSEMENT ET DU DRAINAGE DE CÔTE D'IVOIRE
+        </p>
+        <h1 style="color: #ffffff; font-size: 32px; font-weight: 300; line-height: 1.3; margin: 0; font-family: 'Open Sans', sans-serif; max-width: 900px;" data-i18n-fr="Projet d'Amélioration de la Gestion des Matières de Vidange (PAGEMV)" data-i18n-en="Improvement Project for Faecal Sludge Management (PAGEMV)">
+            Projet d'Amélioration de la Gestion des Matières de Vidange (PAGEMV)
+        </h1>
+    </div>
+</section>
+
+<!-- TABS NAVIGATION =-->
+<div class="pagemv-tabs-nav" style="background-color: #8B6F47; padding-bottom: 0;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px;">
+        <button class="pagemv-tab-btn active" data-tab="presentation" style="background: #ffffff; color: #333; border: none; padding: 18px 40px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: 'Open Sans', sans-serif; transition: all 0.3s ease;" data-i18n-fr="Présentation" data-i18n-en="Presentation">
+            Présentation
+        </button>
+        <button class="pagemv-tab-btn" data-tab="documents" style="background: #0056A3; color: #ffffff; border: none; padding: 18px 40px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: 'Open Sans', sans-serif; transition: all 0.3s ease;" data-i18n-fr="Documents" data-i18n-en="Documents">
+            Documents
+        </button>
+        <button class="pagemv-tab-btn" data-tab="achievements" style="background: #0056A3; color: #ffffff; border: none; padding: 18px 40px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: 'Open Sans', sans-serif; transition: all 0.3s ease;" data-i18n-fr="Réalisations" data-i18n-en="Achievements">
+            Réalisations
+        </button>
+        <button class="pagemv-tab-btn" data-tab="videos" style="background: #0056A3; color: #ffffff; border: none; padding: 18px 40px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: 'Open Sans', sans-serif; transition: all 0.3s ease;" data-i18n-fr="Vidéos" data-i18n-en="Videos">
+            Vidéos
+        </button>
+        <button class="pagemv-tab-btn" data-tab="photos" style="background: #0056A3; color: #ffffff; border: none; padding: 18px 40px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: 'Open Sans', sans-serif; transition: all 0.3s ease;" data-i18n-fr="Photos" data-i18n-en="Photos">
+            Photos
+        </button>
+    </div>
+</div>
+
+<!-- TAB CONTENT -->
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px; font-family: 'Open Sans', sans-serif; color: #444; line-height: 1.7;">
+
+    <!-- PRESENTATION TAB  -->
+    <div id="tab-presentation" class="pagemv-tab-content" style="display: block;">
+
+        <p style="margin-bottom: 20px;">
+            La <strong>Banque Islamique de Développement (IsDB / BID)</strong>, en partenariat avec l'<strong>État de Côte d'Ivoire</strong>, a signé une convention de financement (N°CIV-1008) pour mettre en œuvre le <strong>"Projet d'Amélioration de la Gestion des Matières de Vidange (PAGEMV)"</strong>. Le maître d'ouvrage est le <strong>Ministère de l'Hydraulique, de l'Assainissement et de la Propreté</strong>, et l'organisme d'exécution est l'<strong>Office National de l'Assainissement et du Drainage (ONAD)</strong>.
+        </p>
+
+        <p style="margin-bottom: 20px;">
+            Les bénéficiaires sont les populations d'<strong>Abidjan (Sud, Ouest et Est)</strong> et de <strong>onze (11) villes secondaires</strong> : Abengourou, Bouaké, Daloa, Daoukro, Dimbokro, Gagnoa, Man, Odienné, Bondoukou, Séguéla et Soubré.
+        </p>
+
+        <div style="margin: 25px 0;">
+            <h3 style="color: #0056A3; margin-bottom: 15px;">Carte interactive des villes couvertes</h3>
+            <div id="pagemv-map"></div>
+        </div>
+
+        <p style="margin-bottom: 25px; font-weight: 600; color: #333;">L'objectif général du projet est :</p>
+        <p style="margin-bottom: 30px; padding: 20px; background: #f9f9f9; border-left: 4px solid #0056A3; font-style: italic;">
+            <strong>Améliorer les conditions de vie des populations des villes susmentionnées grâce à l'accès aux infrastructures d'assainissement et de drainage.</strong>
+        </p>
+
+        <p style="margin-bottom: 25px; font-weight: 600; color: #333;">L'objectif spécifique est :</p>
+        <p style="margin-bottom: 30px; padding: 20px; background: #f9f9f9; border-left: 4px solid #D4AF37; font-style: italic;">
+            <strong>Construire des Stations de Traitement des Boues de Vidange (STBV) dans les villes susmentionnées.</strong>
+        </p>
+
+        <p style="margin-bottom: 20px; font-weight: 600; color: #333;">Le projet est structuré autour de quatre composantes principales :</p>
+        <ol style="margin-bottom: 30px; padding-left: 25px;">
+            <li style="margin-bottom: 12px;"><strong>Composante A – Acquisition et Travaux :</strong> Cette composante comprend l'acquisition de 14 sites pour les Stations de Traitement des Boues de Vidange (STBV) et la réalisation des travaux suivants : (i) construction d'une unité de digestion méthanique compacte de 500 m³/jour à Abidjan-Sud ; (ii) construction d'une station de traitement de boues de vidange à lit planté de 500 m³/jour à Abidjan-Ouest ; (iii) construction d'une station de traitement de boues de vidange à lit non planté de 500 m³/jour à Abidjan-Est ; (iv) construction d'une station de traitement à lit non planté de 200 m³/jour à Bouaké ; (v) raccordement de 10 000 ménages au réseau d'eaux usées du District d'Abidjan ; (vi) construction de dix (10) stations de traitement à lit non planté de 100 m³/jour dans les capitales régionales (Abengourou, Bondoukou, Daloa, Daoukro, Dimbokro, Gagnoa, Man, Odienné, Séguéla et Soubré). Les 14 sites sont situés dans les villes suivantes : 3 sites à Abidjan-Sud, Ouest et Est et les autres répartis dans 11 villes secondaires : Abengourou, Bouaké, Bondoukou, Daloa, Daoukro, Dimbokro, Gagnoa, Man, Odienné, Séguéla et Soubré.</li>
+            <li style="margin-bottom: 12px;"><strong>Composante B – Études et Supervision :</strong> Un consultant sera recruté pour actualiser les études et préparer les documents d'appel d'offres, assurer le contrôle et la supervision des travaux ainsi que la validation des tests de réception des différentes structures à construire. Le consultant assistera également l'UGP dans l'examen et l'analyse des offres pour la sélection des entreprises et dans la certification des demandes de paiement.</li>
+            <li style="margin-bottom: 12px;"><strong>Composante C – Gestion du Projet :</strong> L'organisme d'exécution du Projet sera l'Office National de l'Assainissement et du Drainage (ONAD). Afin de rationnaliser les ressources du projet et de capitaliser sur l'expérience acquise, la gestion du projet sera confiée à l'Unité de Gestion du Projet PAGEMV, financée par la BID et actuellement en cours de mise en œuvre. Le financement de la BID couvrira une partie des indemnités du personnel de l'UGP, l'acquisition d'équipements informatiques et de véhicules mis à disposition de l'UGP, le renforcement des capacités du personnel de l'UGP, l'organisation d'un atelier de lancement du projet et une visite de familiarisation au Hub Régional de Dakar, ainsi que les coûts de publication des documents d'appel d'offres. Les études d'impact environnemental et social et le plan de gestion environnementale et sociale sont également prévus, de même que des campagnes de sensibilisation et de renforcement des capacités du personnel de l'ONAD et des opérateurs privés, en particulier des femmes et des jeunes, sur l'entrepreneuriat dans le secteur de la collecte et du transport des boues de vidange.</li>
+            <li style="margin-bottom: 12px;"><strong>Composante D – Audit :</strong> Il s'agit d'assurer l'audit financier annuel du Projet.</li>
+        </ol>
+
+        <div style="background: #f5f5f5; padding: 25px; border-left: 4px solid #0056A3; margin-top: 30px;">
+            <h3 style="color: #0056A3; margin-top: 0; font-size: 18px;">Aperçu du Projet</h3>
+            <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 10px 0; font-weight: 600; width: 40%;">Nom officiel</td>
+                    <td style="padding: 10px 0;">PROJET D'AMELIORATION DE LA GESTION DES MATIERES DE VIDANGES (PAGEMV)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 10px 0; font-weight: 600;">Pays</td>
+                    <td style="padding: 10px 0;">Côte d'Ivoire</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 10px 0; font-weight: 600;">Co-financeurs</td>
+                    <td style="padding: 10px 0;">Banque Islamique de Développement (IsDB / BID) et État de Côte d'Ivoire</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 10px 0; font-weight: 600;">Maître d'ouvrage</td>
+                    <td style="padding: 10px 0;">Ministère de l'Hydraulique, de l'Assainissement et de la Propreté</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 10px 0; font-weight: 600;">Organisme d'exécution</td>
+                    <td style="padding: 10px 0;">Office National de l'Assainissement et du Drainage (ONAD)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 10px 0; font-weight: 600;">Bénéficiaires</td>
+                    <td style="padding: 10px 0;">Populations d'Abidjan (Sud, Ouest, Est) et 11 villes secondaires : Abengourou, Bouaké, Daloa, Daoukro, Dimbokro, Gagnoa, Man, Odienné, Bondoukou, Séguéla, Soubré</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 10px 0; font-weight: 600;">Coût total</td>
+                    <td style="padding: 10px 0;"><strong>47,78 milliards FCFA</strong></td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 10px 0; font-weight: 600;">Financement IsDB</td>
+                    <td style="padding: 10px 0;">43,06 milliards FCFA</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 10px 0; font-weight: 600;">Apport de l'État</td>
+                    <td style="padding: 10px 0;">4,72 milliards FCFA</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 10px 0; font-weight: 600;">Convention de financement</td>
+                    <td style="padding: 10px 0;">N° CIV-1008</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px 0; font-weight: 600;">Durée</td>
+                    <td style="padding: 10px 0;">4 ans</td>
+                </tr>
+            </table>
+        </div>
+
+        <div style="background: #f5f5f5; padding: 25px; border-left: 4px solid #D4AF37; margin-top: 30px;">
+            <h3 style="color: #333; margin-top: 0; font-size: 18px;">Structure de Gouvernance</h3>
+            <p style="margin-bottom: 15px;"><strong>Maître d'ouvrage :</strong> Le Ministère de l'Hydraulique, de l'Assainissement et de la Propreté. Sa mission est d'assurer la supervision technique et de faciliter la mise en œuvre du Projet.</p>
+            <p style="margin-bottom: 15px;"><strong>Comité de Pilotage (CP) :</strong> Composé de représentants de l'État, de l'ONAD, de la SODECI, de l'ANAGED, du District d'Abidjan et des onze (11) capitales régionales de Côte d'Ivoire. Son rôle est : examiner le plan d'exécution global du Projet ; examiner les rapports d'activité périodiques ; examiner les projets d'activités annuels, le budget et le plan de passation des marchés ; examiner les différents rapports d'évaluation du Projet ; formuler des recommandations relatives à la mise en œuvre du Projet ; accompagner et faciliter les procédures administratives dans le cadre de l'exécution du Projet ; examiner tout dossier soumis à son appréciation relatif à l'exécution du Projet.</p>
+            <p style="margin-bottom: 15px;"><strong>Organisme d'exécution :</strong> L'Office National de l'Assainissement et du Drainage (ONAD).</p>
+            <p style="margin-bottom: 15px;"><strong>Unité de Gestion du Projet (UGP / PMU) :</strong> Établie par décret n°030/MINHAS/CAB du 22 août 2024, modifiant le décret n°011/MINHAS/CAB du 2 août 2022, portant nomination des membres de l'Unité de Gestion du Projet (UGP) du Projet d'Amélioration de la Gestion des Matières de Vidange en Côte d'Ivoire. Elle est dirigée par un Coordinateur issu de l'ONAD.</p>
+            <p style="margin-bottom: 5px;"><strong>Membres de l'UGP (nommés par décret) :</strong></p>
+            <ul style="margin-bottom: 15px; padding-left: 20px;">
+                <li>Un coordinateur de projet</li>
+                <li>Un chef de projet</li>
+                <li>Un spécialiste en passation des marchés</li>
+                <li>Deux responsables techniques</li>
+                <li>Un expert suivi-évaluation</li>
+                <li>Un responsable administratif et financier</li>
+                <li>Un spécialiste environnement</li>
+                <li>Un secrétaire</li>
+                <li>Un officier de liaison</li>
+            </ul>
+            <p style="margin-bottom: 5px;"><strong>Membres de l'UGP (recrutés) :</strong></p>
+            <ul style="margin-bottom: 15px; padding-left: 20px;">
+                <li>Un assistant comptable</li>
+                <li>Deux chauffeurs</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>Mission de l'UGP :</strong> Assurer la coordination opérationnelle et financière du Projet ; veiller à l'exécution des plans de travail et des budgets ; assurer la gestion financière et comptable ; engager les dépenses conformément aux manuels de procédures approuvés par la Banque Islamique de Développement ; préparer les rapports d'exécution du projet ; préparer les missions d'évaluation à mi-parcours et d'audit ; assurer le suivi du calendrier d'exécution des études et des travaux ; assurer la gestion du Secrétariat du Comité de Pilotage.</p>
+        </div>
+    </div>
+
+    <!-- DOCUMENTS TAB -->
+    <div id="tab-documents" class="pagemv-tab-content" style="display: none;">
+        <div style="background: #e8e8e8; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #333; font-size: 14px; margin-bottom: 0;">
+            <span>Documents</span>
+            <span>Taille</span>
+        </div>
+
+        <div style="border-bottom: 1px solid #e0e0e0; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
+            <span style="color: #444;">PAGEMV – Convention de financement N°CIV-1008 – Banque Islamique de Développement (BID)</span>
+            <span style="color: #888; white-space: nowrap; margin-left: 20px;">—</span>
+        </div>
+
+        <div style="border-bottom: 1px solid #e0e0e0; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
+            <span style="color: #444;">PAGEMV – Manuel de mise en œuvre du projet – ONAD</span>
+            <span style="color: #888; white-space: nowrap; margin-left: 20px;">—</span>
+        </div>
+
+        <div style="border-bottom: 1px solid #e0e0e0; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
+            <span style="color: #444;">PAGEMV – Étude d'impact environnemental et social (ESIA) et plan de gestion</span>
+            <span style="color: #888; white-space: nowrap; margin-left: 20px;">—</span>
+        </div>
+
+        <div style="border-bottom: 1px solid #e0e0e0; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
+            <span style="color: #444;">PAGEMV – Rapports annuels d'audit financier 2020–2023 – Cabinet IAC</span>
+            <span style="color: #888; white-space: nowrap; margin-left: 20px;">—</span>
+        </div>
+
+        <div style="border-bottom: 1px solid #e0e0e0; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
+            <span style="color: #444;">PAGEMV – Décret n°030/MINHAS/CAB du 22 août 2024 – Nomination UGP</span>
+            <span style="color: #888; white-space: nowrap; margin-left: 20px;">—</span>
+        </div>
+
+        <div style="border-bottom: 1px solid #e0e0e0; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
+            <span style="color: #444;">PAGEMV – Décret n°011/MINHAS/CAB du 2 août 2022 – Nomination UGP (Original)</span>
+            <span style="color: #888; white-space: nowrap; margin-left: 20px;">—</span>
+        </div>
+    </div>
+
+    <!-- ACHIEVEMENTS TAB +placeholder for achievements content -->
+    <div id="tab-achievements" class="pagemv-tab-content" style="display: none;">
+<p style="margin-bottom: 25px; font-weight: 600; color: #333; font-size: 16px;">Attribution des marchés et réalisations en passation</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px;">
+
+            <!-- Contract 1 -->
+            <div style="background: #fff; border: 1px solid #e0e0e0; overflow: hidden;">
+                <div style="background: #0056A3; color: #fff; padding: 12px 15px; font-size: 12px; font-weight: 600; text-transform: uppercase;">Marché attribué – Lot 1</div>
+                <div style="padding: 20px;">
+                    <h4 style="margin: 0 0 10px 0; color: #333; font-size: 15px;">Construction de 2 STBV – Abidjan Ouest & Est</h4>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Contrat N° :</strong> 2024-0-00-00-2-1402/05-366</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Montant :</strong> 4 985 871 350 FCFA</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Prestataire :</strong> Groupement GEBAT / MIDNIGHT SUN</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Durée :</strong> 540 jours</p>
+                    <span style="display: inline-block; background: #28a745; color: #fff; padding: 4px 12px; font-size: 11px; border-radius: 3px; margin-top: 10px;">Attribué</span>
+                </div>
+            </div>
+
+            <!-- Contract 2 -->
+            <div style="background: #fff; border: 1px solid #e0e0e0; overflow: hidden;">
+                <div style="background: #0056A3; color: #fff; padding: 12px 15px; font-size: 12px; font-weight: 600; text-transform: uppercase;">Marché attribué – Lot 2</div>
+                <div style="padding: 20px;">
+                    <h4 style="margin: 0 0 10px 0; color: #333; font-size: 15px;">Construction de 5 STBV – Bouaké, Dimbokro, Daoukro, Abengourou, Bondoukou</h4>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Contrat N° :</strong> 2024-0-00-00-2-1367/05-366</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Montant :</strong> 7 684 052 950 FCFA</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Prestataire :</strong> Groupement GEBAT / MIDNIGHT SUN</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Durée :</strong> 540 jours</p>
+                    <span style="display: inline-block; background: #28a745; color: #fff; padding: 4px 12px; font-size: 11px; border-radius: 3px; margin-top: 10px;">Attribué</span>
+                </div>
+            </div>
+
+            <!-- Contract 3 -->
+            <div style="background: #fff; border: 1px solid #e0e0e0; overflow: hidden;">
+                <div style="background: #0056A3; color: #fff; padding: 12px 15px; font-size: 12px; font-weight: 600; text-transform: uppercase;">Marché attribué – Lot 3</div>
+                <div style="padding: 20px;">
+                    <h4 style="margin: 0 0 10px 0; color: #333; font-size: 15px;">Construction de 6 STBV – Daloa, Gagnoa, Soubré, Man, Odienné, Séguéla</h4>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Contrat N° :</strong> 2024-0-00-00-2-1370/05-366</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Montant :</strong> 9 472 549 377 FCFA</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Prestataire :</strong> THE ARAB CONTRACTORS</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Durée :</strong> 540 jours</p>
+                    <span style="display: inline-block; background: #28a745; color: #fff; padding: 4px 12px; font-size: 11px; border-radius: 3px; margin-top: 10px;">Attribué</span>
+                </div>
+            </div>
+
+            <!-- Contract 4 -->
+            <div style="background: #fff; border: 1px solid #e0e0e0; overflow: hidden;">
+                <div style="background: #D4AF37; color: #fff; padding: 12px 15px; font-size: 12px; font-weight: 600; text-transform: uppercase;">Supervision</div>
+                <div style="padding: 20px;">
+                    <h4 style="margin: 0 0 10px 0; color: #333; font-size: 15px;">Consultant en supervision – 14 STBV dans 12 villes</h4>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Contrat N° :</strong> 2022-0-1-0355/02-366</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Montant :</strong> 1 424 553 000 FCFA</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Consultant :</strong> Groupement EDE / TERRABO-INGENIEUR</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Durée :</strong> 1 170 jours</p>
+                    <span style="display: inline-block; background: #28a745; color: #fff; padding: 4px 12px; font-size: 11px; border-radius: 3px; margin-top: 10px;">Attribué</span>
+                </div>
+            </div>
+
+            <!-- Contract 5 -->
+            <div style="background: #fff; border: 1px solid #e0e0e0; overflow: hidden;">
+                <div style="background: #D4AF37; color: #fff; padding: 12px 15px; font-size: 12px; font-weight: 600; text-transform: uppercase;">Audit</div>
+                <div style="padding: 20px;">
+                    <h4 style="margin: 0 0 10px 0; color: #333; font-size: 15px;">Audit financier – exercices 2020, 2021, 2022 & 2023</h4>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Contrat N° :</strong> 2022-0-1-0324/02-366</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Montant :</strong> 12 200 000 FCFA</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Cabinet :</strong> Cabinet IAC</p>
+                    <p style="margin: 5px 0; font-size: 13px; color: #666;"><strong>Durée :</strong> 1 460 jours</p>
+                    <span style="display: inline-block; background: #28a745; color: #fff; padding: 4px 12px; font-size: 11px; border-radius: 3px; margin-top: 10px;">Attribué</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--VIDEOS TAB -->
+    <div id="tab-videos" class="pagemv-tab-content" style="display: none;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+
+            <div style="background: #5a6b6b; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer;">
+                <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 0; height: 0; border-left: 20px solid #D4AF37; border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 5px;"></div>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 40px 15px 15px 15px;">
+                    <span style="background: #D4AF37; color: #fff; padding: 3px 10px; font-size: 11px; font-weight: 600;">Vidéo</span>
+                    <p style="color: #fff; margin: 8px 0 0 0; font-size: 14px; font-weight: 600;">Atelier de lancement du projet PAGEMV</p>
+                </div>
+            </div>
+
+            <div style="background: #5a6b6b; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer;">
+                <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 0; height: 0; border-left: 20px solid #D4AF37; border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 5px;"></div>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 40px 15px 15px 15px;">
+                    <span style="background: #D4AF37; color: #fff; padding: 3px 10px; font-size: 11px; font-weight: 600;">Vidéo</span>
+                    <p style="color: #fff; margin: 8px 0 0 0; font-size: 14px; font-weight: 600;">Visite de chantier – Construction STBV</p>
+                </div>
+            </div>
+
+            <div style="background: #5a6b6b; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer;">
+                <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 0; height: 0; border-left: 20px solid #D4AF37; border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 5px;"></div>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 40px 15px 15px 15px;">
+                    <span style="background: #D4AF37; color: #fff; padding: 3px 10px; font-size: 11px; font-weight: 600;">Vidéo</span>
+                    <p style="color: #fff; margin: 8px 0 0 0; font-size: 14px; font-weight: 600;">Renforcement des capacités – Opérateurs privés</p>
+                </div>
+            </div>
+        </div>
+        <p style="color: #888; font-size: 13px; margin-top: 20px; font-style: italic;">* Les vidéos seront mises en ligne dès qu'elles seront disponibles auprès de l'équipe du projet.</p>
+    </div>aaa
+
+    <!-- PHOTOS TAB  -->
+    <div id="tab-photos" class="pagemv-tab-content" style="display: none;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+
+            <div style="position: relative; overflow: hidden; cursor: pointer;">
+                <div style="background: #ccc; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: #888; font-size: 14px;">
+                    [Photo : Cérémonie de lancement du projet PAGEMV]
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 40px 15px 15px 15px;">
+                    <span style="background: #D4AF37; color: #fff; padding: 3px 10px; font-size: 11px; font-weight: 600;">Photos</span>
+                    <p style="color: #fff; margin: 8px 0 0 0; font-size: 14px; font-weight: 600;">Cérémonie de lancement du projet PAGEMV</p>
+                    <p style="color: #ccc; margin: 5px 0 0 0; font-size: 12px;">📅 août 2024</p>
+                </div>
+            </div>
+
+            <div style="position: relative; overflow: hidden; cursor: pointer;">
+                <div style="background: #ccc; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: #888; font-size: 14px;">
+                    [Photo : Chantier STBV – Abidjan]
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 40px 15px 15px 15px;">
+                    <span style="background: #D4AF37; color: #fff; padding: 3px 10px; font-size: 11px; font-weight: 600;">Photos</span>
+                    <p style="color: #fff; margin: 8px 0 0 0; font-size: 14px; font-weight: 600;">Chantier de construction STBV – Abidjan</p>
+                    <p style="color: #ccc; margin: 5px 0 0 0; font-size: 12px;">📅 2025</p>
+                </div>
+            </div>
+
+            <div style="position: relative; overflow: hidden; cursor: pointer;">
+                <div style="background: #ccc; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: #888; font-size: 14px;">
+                    [Photo : Atelier de renforcement des capacités]
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 40px 15px 15px 15px;">
+                    <span style="background: #D4AF37; color: #fff; padding: 3px 10px; font-size: 11px; font-weight: 600;">Photos</span>
+                    <p style="color: #fff; margin: 8px 0 0 0; font-size: 14px; font-weight: 600;">Renforcement des capacités pour les opérateurs privés</p>
+                    <p style="color: #ccc; margin: 5px 0 0 0; font-size: 12px;">📅 2025</p>
+                </div>
+            </div>
+
+            <div style="position: relative; overflow: hidden; cursor: pointer;">
+                <div style="background: #ccc; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: #888; font-size: 14px;">
+                    [Photo : Réunion de l'équipe UGP]
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 40px 15px 15px 15px;">
+                    <span style="background: #D4AF37; color: #fff; padding: 3px 10px; font-size: 11px; font-weight: 600;">Photos</span>
+                    <p style="color: #fff; margin: 8px 0 0 0; font-size: 14px; font-weight: 600;">Réunion de coordination de l'équipe UGP</p>
+                    <p style="color: #ccc; margin: 5px 0 0 0; font-size: 12px;">📅 2024</p>
+                </div>
+            </div>
+
+            <div style="position: relative; overflow: hidden; cursor: pointer;">
+                <div style="background: #ccc; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: #888; font-size: 14px;">
+                    [Photo : Acquisition de site – Bouaké]
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 40px 15px 15px 15px;">
+                    <span style="background: #D4AF37; color: #fff; padding: 3px 10px; font-size: 11px; font-weight: 600;">Photos</span>
+                    <p style="color: #fff; margin: 8px 0 0 0; font-size: 14px; font-weight: 600;">Acquisition de site – STBV de Bouaké</p>
+                    <p style="color: #ccc; margin: 5px 0 0 0; font-size: 12px;">📅 2024</p>
+                </div>
+            </div>
+
+            <div style="position: relative; overflow: hidden; cursor: pointer;">
+                <div style="background: #ccc; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; color: #888; font-size: 14px;">
+                    [Photo : Session du Comité de Pilotage]
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 40px 15px 15px 15px;">
+                    <span style="background: #D4AF37; color: #fff; padding: 3px 10px; font-size: 11px; font-weight: 600;">Photos</span>
+                    <p style="color: #fff; margin: 8px 0 0 0; font-size: 14px; font-weight: 600;">Session du Comité de Pilotage</p>
+                    <p style="color: #ccc; margin: 5px 0 0 0; font-size: 12px;">📅 2024</p>
+                </div>
+            </div>
+        </div>
+        <p style="color: #888; font-size: 13px; margin-top: 20px; font-style: italic;">* Les photos seront ajoutées au fur et à mesure de l'avancement du projet. Remplacez les espaces réservés [Photo : ...] par des URL d'images réelles.</p>
+    </div>
+
+</div>
+
+<!--  JAVASCRIPT DES ONGLETS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const tabBtns = document.querySelectorAll('.pagemv-tab-btn');
+    const tabContents = document.querySelectorAll('.pagemv-tab-content');
+    const langButtons = document.querySelectorAll('[data-lang-toggle]');
+    const translatableElements = document.querySelectorAll('[data-i18n-fr]');
+
+    function setLanguage(lang) {
+        translatableElements.forEach(function(el) {
+            const text = lang === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-fr');
+            if (text) {
+                el.textContent = text;
+            }
+        });
+
+        langButtons.forEach(function(btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-lang-toggle') === lang);
+        });
+
+        document.documentElement.lang = lang;
+    }
+
+    langButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            setLanguage(this.getAttribute('data-lang-toggle'));
+        });
+    });
+
+    setLanguage('fr');
+
+    tabBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            const targetTab = this.getAttribute('data-tab');
+
+            // Reset all buttons
+            tabBtns.forEach(function(b) {
+                b.style.background = '#0056A3';
+                b.style.color = '#ffffff';
+                b.classList.remove('active');
+            });
+
+            // Activate clicked button
+            this.style.background = '#ffffff';
+            this.style.color = '#333';
+            this.classList.add('active');
+
+            // Hide all contents
+            tabContents.forEach(function(content) {
+                content.style.display = 'none';
+            });
+
+            // Show target content
+            document.getElementById('tab-' + targetTab).style.display = 'block';
+        });
+    });
+
+    if (typeof L !== 'undefined') {
+        // Limites géographiques de la Côte d'Ivoire
+        const ivoryCoastBounds = L.latLngBounds(
+            L.latLng(4.3, -8.6),  // Sud-Ouest
+            L.latLng(10.7, -2.0)  // Nord-Est
+        );
+
+        const map = L.map('pagemv-map', {
+            minZoom: 6,     // Zoom minimum pour voir toute la Côte d'Ivoire
+            maxZoom: 13,    // Zoom maximum
+            maxBounds: ivoryCoastBounds,  // Empêche de sortir des limites
+            maxBoundsViscosity: 3.50  // Empêche complètement le débordement
+        }).setView(ivoryCoastBounds.getCenter(), 7);
+        map.setMaxBounds(ivoryCoastBounds);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        L.Control.QuickActions = L.Control.extend({
+            onAdd: function(map) {
+                const container = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-custom');
+                container.style.backgroundColor = '#fff';
+                container.style.borderRadius = '10px';
+                container.style.boxShadow = '0 1px 8px rgba(0,0,0,0.18)';
+                container.style.display = 'flex';
+                container.style.flexDirection = 'column';
+                container.style.overflow = 'hidden';
+
+                const actions = [
+                    { icon: '+', title: 'Zoomer', onClick: () => map.zoomIn() },
+                    { icon: '−', title: 'Dézoomer', onClick: () => map.zoomOut() },
+                    { icon: '🎯', title: 'Recentraliser sur la Côte d\'Ivoire', onClick: () => map.fitBounds(ivoryCoastBounds, {padding: [50, 50]}) }
+                ];
+
+                actions.forEach(({ icon, title, onClick }, index) => {
+                    const button = L.DomUtil.create('a', '', container);
+                    button.href = '#';
+                    button.title = title;
+                    button.innerHTML = icon;
+                    button.style.display = 'flex';
+                    button.style.alignItems = 'center';
+                    button.style.justifyContent = 'center';
+                    button.style.width = '38px';
+                    button.style.height = '38px';
+                    button.style.color = '#333';
+                    button.style.textDecoration = 'none';
+                    button.style.borderBottom = index < actions.length - 1 ? '1px solid rgba(0,0,0,0.08)' : 'none';
+                    button.style.background = '#fff';
+                    button.style.cursor = 'pointer';
+                    button.style.fontSize = '18px';
+
+                    L.DomEvent.on(button, 'click', L.DomEvent.preventDefault);
+                    L.DomEvent.on(button, 'click', function() {
+                        onClick();
+                    });
+                });
+
+                return container;
+            }
+        });
+
+        new L.Control.QuickActions({ position: 'bottomright' }).addTo(map);
+
+        setTimeout(function() {
+            map.invalidateSize();
+        }, 200);
+
+        const locations = [
+            { name: 'Abidjan (Sud, Ouest, Est)', coords: [5.316667, -4.033333], station: 'station_Abidjan' },
+            { name: 'Abengourou', coords: [6.733333, -3.5], station: 'station_Abengourou' },
+            { name: 'Bouaké', coords: [7.693889, -5.033056], station: 'station_Bouake' },
+            { name: 'Daloa', coords: [6.883333, -6.45], station: 'station_Daloa' },
+            { name: 'Daoukro', coords: [7.266667, -5.033333], station: 'station_Daoukro' },
+            { name: 'Dimbokro', coords: [6.633333, -5.033333], station: 'station_Dimbokro' },
+            { name: 'Gagnoa', coords: [6.144444, -5.933333], station: 'station_Gagnoa' },
+            { name: 'Man', coords: [7.416667, -7.55], station: 'station_Man' },
+            { name: 'Odienné', coords: [9.5, -7.566667], station: 'station_Odienne' },
+            { name: 'Bondoukou', coords: [8.041667, -2.8], station: 'station_Bondoukou' },
+            { name: 'Séguéla', coords: [7.95, -6.733333], station: 'station_Sequela' },
+            { name: 'Soubré', coords: [6.833333, -6.633333], station: 'station_Soubre' }
+        ];
+
+        locations.forEach(function(location) {
+            L.marker(location.coords).addTo(map).bindPopup(
+                '<div class="pagemv-popup-content">' +
+                    '<h4>' + location.name + '</h3>' +
+                    '<img src="https://via.placeholder.com/281x140?text=' + encodeURIComponent(location.station) + '" alt="' + location.station + '" style="width:100%; border-radius:6px; margin-bottom:10px;" />' +
+                    '<p>Station PAGEMV : <strong>' + location.station + '</strong></p>' +
+                    '<p>Ville couverte par le projet PAGEMV.</p>' +
+                '</div>'
+            );
+        });
+    } else {
+        var mapEl = document.getElementById('pagemv-map');
+        if (mapEl) {
+            mapEl.innerHTML = '<div style="padding: 21px; color: #333; font-weight: 600;">Impossible de charger la carte. Vérifiez la connexion CDN ou le fichier leaflet.js.</div>';
+        }
+    }
+});
+</script>
+
+<!-- ===================== FOOTER ONAD ===================== -->
+<style>
+    .onad-footer {
+        background: #0056A3;
+        color: #ffffff;
+        font-family: 'Open Sans', sans-serif;
+        padding: 60px 0 0 0;
+        margin-top: 60px;
+    }
+    .onad-footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1.2fr;
+        gap: 50px;
+    }
+    .onad-footer h4 {
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 20px 0;
+        letter-spacing: 0.5px;
+    }
+    .onad-footer p, .onad-footer a {
+        color: #D4AF37;
+        font-size: 14px;
+        line-height: 1.7;
+        text-decoration: none;
+    }
+    .onad-footer a:hover {
+        text-decoration: underline;
+    }
+    .onad-footer .footer-brand {
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: 25px;
+        display: block;
+    }
+    .onad-footer .footer-whatsapp {
+        margin-top: 15px;
+    }
+    .onad-footer .footer-whatsapp strong {
+        color: #D4AF37;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 5px;
+    }
+    .onad-footer .newsletter-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+    .onad-footer .newsletter-form input {
+        padding: 10px 14px;
+        border: none;
+        border-radius: 4px;
+        font-size: 13px;
+        font-family: 'Open Sans', sans-serif;
+        background: #f5f5f5;
+        color: #333;
+    }
+    .onad-footer .newsletter-form input::placeholder {
+        color: #888;
+    }
+    .onad-footer .newsletter-form button {
+        align-self: flex-start;
+        background: #5a4a2f;
+        color: #fff;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: 'Open Sans', sans-serif;
+        transition: background 0.2s;
+    }
+    .onad-footer .newsletter-form button:hover {
+        background: #4a3a1f;
+    }
+    .onad-footer .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 14px;
+        font-size: 14px;
+        color: #D4AF37;
+        line-height: 1.6;
+    }
+    .onad-footer .contact-item .icon {
+        color: #ffffff;
+        font-size: 15px;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    .onad-footer .socials {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+    }
+    .onad-footer .socials a {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(0,0,0,0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 15px;
+        transition: background 0.2s;
+        text-decoration: none;
+    }
+    .onad-footer .socials a:hover {
+        background: rgba(0,0,0,0.45);
+    }
+    .onad-footer-bottom {
+        background: #333333;
+        text-align: center;
+        padding: 18px 20px;
+        margin-top: 50px;
+        font-size: 13px;
+        color: #aaaaaa;
+    }
+    .onad-back-to-top {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #D4AF37;
+        color: #ffffff;
+        border: none;
+        font-size: 22px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+        z-index: 99999;
+        transition: transform 0.2s, background 0.2s;
+    }
+    .onad-back-to-top:hover {
+        transform: translateY(-3px);
+        background: #c4a030;
+    }
+    @media (max-width: 900px) {
+        .onad-footer-inner {
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+    }
+</style>
+
+<footer class="onad-footer">
+    <div class="onad-footer-inner">
+        <!-- Colonne 1 : Brand + WhatsApp -->
+        <div>
+            <span class="footer-brand">Office National de l'Assainissement et du Drainage de Côte d'Ivoire</span>
+            <div class="footer-whatsapp">
+                <strong>Contactez-nous sur WhatsApp</strong>
+                <span>(+225) 05 65 13 46 49</span>
+            </div>
+        </div>
+
+        <!-- Colonne 2 : Newsletter -->
+        <div>
+            <h4>Newsletter</h4>
+            <div class="newsletter-form">
+                <input type="email" placeholder="E-mail" />
+                <button type="button">S'abonner</button>
+            </div>
+        </div>
+
+        <!-- Colonne 3 : Contacts -->
+        <div>
+            <h4>Contacts</h4>
+            <div class="contact-item">
+                <span class="icon">📞</span>
+                <span>(+225) 27 22 40 41 98 / 99</span>
+            </div>
+            <div class="contact-item">
+                <span class="icon">✉️</span>
+                <a href="mailto:info@onad.ci">info@onad.ci</a>
+            </div>
+            <div class="contact-item">
+                <span class="icon">📍</span>
+                <span>Côte d'Ivoire, Abidjan, Riviera Bonoumin,<br>
+                Avenue Honoré Guié, îlot 3, lot 62, face à<br>
+                l'Institut National de Formation Judiciaire.</span>
+            </div>
+            <div class="socials">
+                <a href="#" title="Twitter">𝕏</a>
+                <a href="#" title="Facebook">f</a>
+                <a href="#" title="YouTube">▶</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="onad-footer-bottom">
+        Copyright © 2015 - 2026 Office National de l'Assainissement et du Drainage de Côte d'Ivoire
+    </div>
+</footer>
+
+<button class="onad-back-to-top" id="onadBackToTop" title="Remonter en haut">↑</button>
+
+<script>
+    document.getElementById('onadBackToTop').addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
