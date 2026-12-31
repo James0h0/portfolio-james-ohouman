@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume - James Ohouman</title>
+  <style>
+    :root {
+      --sidebar: #303030;
+      --blue: #20a7e7;
+      --text: #171717;
+      --muted: #555555;
+      --soft: #858585;
+      --side-text: #e2e2e2;
+      --side-muted: #d1d1d1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e9e9e9;
+      font-family: 'Open Sans', Arial, sans-serif;
+      color: var(--text);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      width: 210mm;
+      height: 297mm;
+      margin: 18px auto;
+      display: grid;
+      grid-template-columns: 64mm 146mm;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 2px 18px rgba(0,0,0,.16);
+    }
+
+    /* Colonne latérale */
+    .sidebar {
+      min-height: 0;
+      overflow: hidden;
+      background: var(--sidebar);
+      color: var(--side-text);
+      padding: 5.7mm 3.2mm 5.0mm 7.4mm;
+      font-size: 9pt;
+      line-height: 1.20;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 1.55mm;
+      margin: 0 0 5.5mm;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.25mm;
+      min-height: 4.5mm;
+      white-space: nowrap;
+    }
+
+    .contact-item svg {
+      width: 4.2mm;
+      height: 4.2mm;
+      flex: 0 0 4.2mm;
+      stroke: #f0f0f0;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .side-section { margin: 0 0 5.0mm; }
+    .side-section h2 {
+      color: #f5f5f5;
+      font-size: 11.5pt;
+      line-height: 1.12;
+      margin: 0 0 3.0mm;
+      font-weight: 700;
+    }
+
+    .side-item { margin: 0 0 1.4mm; }
+    .side-item strong {
+      display: block;
+      color: #f1f1f1;
+      font-weight: 700;
+      margin-bottom: .15mm;
+    }
+    .side-item p { margin: 0; color: var(--side-muted); }
+
+    .language { margin-bottom: 1.3mm; }
+    .language-name {
+      display: block;
+      color: #f1f1f1;
+      font-weight: 700;
+      margin-bottom: 1.1mm;
+    }
+    .bar {
+      height: 1.15mm;
+      width: 100%;
+      border-radius: 2mm;
+      background: #595959;
+      overflow: hidden;
+      margin-bottom: 1.7mm;
+    }
+    .bar span {
+      display: block;
+      height: 100%;
+      background: #e7e7e7;
+      border-radius: inherit;
+    }
+    .language p { color: var(--side-muted); margin: 0; }
+
+    .technical .side-item { margin-bottom: 1.2mm; }
+    .interests .side-item { margin-bottom: 1.2mm; }
+    .interests .side-item strong { margin: 0; }
+
+    .socials { margin-top: 5.0mm; }
+    .socials h2 { margin-bottom: 3mm; }
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 1.2mm;
+      color: var(--side-muted);
+      margin: 0 0 1.4mm;
+      text-decoration: none;
+    }
+    .social-link svg { width: 5mm; height: 5mm; flex: 0 0 5mm; fill: #e5e5e5; }
+
+    /* Colonne principale */
+    .main {
+      min-height: 0;
+      overflow: hidden;
+      padding: 5.6mm 11.3mm 7mm 7.4mm;
+      background: #fff;
+      font-size: 9pt;
+      line-height: 1.22;
+    }
+
+    .name {
+      font-size: 11.5pt;
+      line-height: 1.15;
+      margin: 0 0 .25mm;
+      font-weight: 700;
+    }
+
+    .role {
+      color: var(--blue);
+      font-size: 14pt;
+      font-weight: 700;
+      line-height: 1.17;
+      margin: 0 0 1.3mm;
+    }
+
+    .intro {
+      font-size: 9pt;
+      line-height: 1.22;
+      margin: 0;
+      max-width: 100%;
+    }
+
+    .main-section { margin-top: 5.2mm; }
+    .main-section h2 {
+      color: var(--blue);
+      font-size: 11.5pt;
+      line-height: 1.15;
+      margin: 0 0 3.0mm;
+      font-weight: 700;
+    }
+
+    .timeline {
+      position: relative;
+      margin-left: 1.35mm;
+      padding-left: 4.35mm;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-left: .25mm solid #333;
+    }
+    .timeline-item {
+      position: relative;
+      margin: 0 0 1.6mm;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -5.55mm;
+      top: 1.1mm;
+      width: 2.1mm;
+      height: 2.1mm;
+      border-radius: 50%;
+      background: #111;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .entry-title {
+      font-size: 9pt;
+      line-height: 1.2;
+      font-weight: 700;
+      margin: 0 0 .7mm;
+    }
+    .entry-meta {
+      color: var(--soft);
+      margin: 0 0 .7mm;
+      line-height: 1.2;
+    }
+    .entry-meta a, .entry-body a { color: var(--blue); text-decoration: none; }
+    .entry-body {
+      color: var(--muted);
+      margin: 0;
+      font-size: 8.8pt;
+      line-height: 1.2;
+    }
+    .entry-body p { margin: 0; }
+    .job-list { margin: .25mm 0 0; padding: 0; list-style: none; color: var(--muted); }
+    .job-list li { margin: 0; line-height: 1.23; }
+
+    .experience { margin-top: 5.8mm; }
+    .experience h2 { margin-bottom: 3.3mm; }
+    .experience .timeline-item { margin-bottom: 1.7mm; }
+    .experience .timeline-item:first-child { margin-bottom: 1.7mm; }
+    .experience .timeline-item:nth-child(n+2) .entry-title { margin-bottom: .65mm; }
+    .experience .timeline-item:nth-child(n+2) .entry-meta { margin-bottom: 0; }
+
+    .skills-main { margin-top: 5.4mm; }
+    .skills-main h2 { margin-bottom: 3.4mm; }
+    .skill-entry { margin: 0 0 1.4mm; line-height: 1.23; }
+    .skill-entry strong { display: block; font-size: 9.05pt; margin: 0 0 .25mm; }
+    .skill-entry p { margin: 0; color: #171717; }
+
+    @page { size: A4; margin: 0; }
+    @media print {
+      html, body { width: 210mm; height: 297mm; background: #fff; }
+      .page { margin: 0; box-shadow: none; }
+    }
+    @media screen and (max-width: 850px) {
+      .page { transform-origin: top left; margin: 0; }
+      body { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <article class="page" aria-label="Resume of James Ohouman">
+    <aside class="sidebar">
+      <div class="contact-list">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#f0f0f0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="m4 7 8 6 8-6"></path></svg>
+          <span>james.ohouman@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#f0f0f0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M9 21v-7h6v7"></path></svg>
+          <span>Yvelines, France</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#f0f0f0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M4 10h16"></path></svg>
+          <span>22 years old</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#f0f0f0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10.5" r="7.5"></circle><circle cx="12" cy="10.5" r="2.5"></circle><path d="m8 16-1.5 5M16 16l1.5 5"></path></svg>
+          <span>Île-de-France</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#f0f0f0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2"></rect><path d="M10 18.5h4"></path></svg>
+          <span>+33 7 83 65 46 79</span>
+        </div>
+      </div>
+
+      <section class="side-section">
+        <h2>Skills</h2>
+        <div class="side-item"><strong>Backend basics</strong><p>SQL, Java and Python basics</p></div>
+        <div class="side-item"><strong>Front End</strong><p>HTML, CSS, JS, TypeScript and React</p></div>
+        <div class="side-item">
+          <strong>UI/UX Design</strong>
+          <p>Interface and logo design courses, as well as their web implementation with Figma and Adobe tools.</p>
+        </div>
+      </section>
+
+      <section class="side-section">
+        <h2>Languages</h2>
+        <div class="language">
+          <span class="language-name">German</span>
+          <div class="bar"><span style="width: 14%"></span></div>
+          <p>Academic</p>
+        </div>
+        <div class="language">
+          <span class="language-name">English</span>
+          <div class="bar"><span style="width: 100%"></span></div>
+          <p>Native</p>
+        </div>
+        <div class="language">
+          <span class="language-name">French</span>
+          <div class="bar"><span style="width: 100%"></span></div>
+          <p>Native</p>
+        </div>
+        <div class="language">
+          <span class="language-name">Spanish</span>
+          <div class="bar"><span style="width: 45%"></span></div>
+          <p>Intermediate</p>
+        </div>
+      </section>
+
+      <section class="side-section technical">
+        <h2>Technical Skills</h2>
+        <div class="side-item">
+          <strong>Front-End Development</strong>
+          <p>HTML5;CSS3(Flexbox,Grid);<br>JS(ES6+);<br>React.js(notions: composants,<br>props, state)</p>
+        </div>
+        <div class="side-item">
+          <strong>UI/UX Design</strong>
+          <p>Figma, Adobe XD, Photoshop<br>Interactive prototyping,<br>mockup design</p>
+        </div>
+        <div class="side-item">
+          <strong>Tools and Methods</strong>
+          <p>Git, VS Code<br>GitHub</p>
+        </div>
+      </section>
+
+      <section class="side-section interests">
+        <h2>Interests</h2>
+        <div class="side-item"><strong>Manga</strong></div>
+        <div class="side-item"><strong>Brazilian Jiu-Jitsu</strong></div>
+        <div class="side-item"><strong>Drawing</strong></div>
+        <div class="side-item"><strong>Video Editing</strong></div>
+        <div class="side-item"><strong>Programming</strong></div>
+        <div class="side-item"><strong>Calisthenics</strong></div>
+      </section>
+
+      <section class="side-section socials">
+        <h2>Social Media</h2>
+        <a class="social-link" href="https://github.com/James0h0" target="_blank" rel="noopener noreferrer" aria-label="James Ohouman's GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="#e5e5e5"><path d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.76 2.04 3.2 1.52.1-.73.39-1.23.7-1.52-2.48-.28-5.09-1.24-5.09-5.54 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.69.11 2.98.72.78 1.16 1.78 1.16 3 0 4.31-2.62 5.25-5.11 5.53.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9z"></path></svg>
+          <span>James0h0</span>
+        </a>
+        <a class="social-link" href="https://www.linkedin.com/in/james-hmn/" target="_blank" rel="noopener noreferrer" aria-label="James Ohouman's LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="#e5e5e5"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52zM8 18.5H5V9h3v9.5zM6.5 7.7a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5zM19 18.5h-3v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.7h-3V9h2.88v1.3h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.6v5.14z"></path></svg>
+          <span>@James Ohouman</span>
+        </a>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header>
+        <h1 class="name">James Ohouman</h1>
+        <p class="role">Student in a Master's program in Digital Culture and Web Professions</p>
+        <p class="intro">Looking for a 6-to-8-month work-study placement or internship in web design or web development, starting in February.</p>
+      </header>
+
+      <section class="main-section education">
+        <h2>Education</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <h3 class="entry-title">Bachelor's Degree in Visual Studies, Media and Digital Arts (EVMAN)</h3>
+            <p class="entry-meta">2022 to 2026 <a href="https://www.univ-gustave-eiffel.fr/" target="_blank" rel="noopener noreferrer">Université Gustave Eiffel</a>, Champs-sur-Marne</p>
+            <div class="entry-body">
+              <p>Multidisciplinary arts degree covering interface design, user experience, web integration, video editing, photography and video game development.</p>
+              <p>Key courses: mockup design, interactive prototyping and front-end web development.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <h3 class="entry-title">French Baccalaureate with Honors</h3>
+            <p class="entry-meta">2019 to 2022 <a href="#">Lycée Rabelaïs</a>, Paris</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="main-section experience">
+        <h2>Professional Experience</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <h3 class="entry-title">Front-End &amp; UX/UI Internship at ONAD's IT Department (Côte d'Ivoire)</h3>
+            <p class="entry-meta">June 2026 to August 2026</p>
+            <div class="entry-body">
+              <p><a href="#">ONAD (National Sanitation and Drainage Office)</a>, Côte d'Ivoire</p>
+              <ul class="job-list">
+                <li>• Responsive HTML/CSS implementation of mockups and logo design</li>
+                <li>• Optimization of existing interfaces through CSS fixes and accessibility improvements</li>
+                <li>• Collaboration with the development team on an internal web project</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <h3 class="entry-title">Permanent retail associate</h3>
+            <p class="entry-meta">March 2026 to May 2026 <a href="#">Franprix</a>, Paris, France</p>
+          </article>
+          <article class="timeline-item">
+            <h3 class="entry-title">Temporary retail associate / cashier</h3>
+            <p class="entry-meta">May 2025 to August 2025 <a href="#">Franprix</a>, Paris, France</p>
+          </article>
+          <article class="timeline-item">
+            <h3 class="entry-title">Temporary retail associate / cashier</h3>
+            <p class="entry-meta">July 2023 to August 2023 <a href="#">e.Leclerc</a>, Carrières-sous-Poissy</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="main-section skills-main">
+        <h2>Computer Skills</h2>
+        <div class="skill-entry"><strong>SQL</strong><p>Database fundamentals</p></div>
+        <div class="skill-entry"><strong>TypeScript</strong><p>TypeScript fundamentals</p></div>
+        <div class="skill-entry"><strong>DevOps</strong><p>DevOps fundamentals</p></div>
+        <div class="skill-entry"><strong>Python</strong><p>Python programming basics and learning backend development</p></div>
+        <div class="skill-entry"><strong>E-learning (Coursera, Scribma, Harvard edX, The Odin Project)</strong><p>Online courses focused on front-end web development</p></div>
+        <div class="skill-entry"><strong>C#</strong><p>Game development for a year-end school project in Unity</p></div>
+        <div class="skill-entry"><strong>java</strong></div>
+        <div class="skill-entry"><strong>Html/Css/JavaScript/React</strong><p>Bootstrap, Tailwind, React.js, Next.js, Vue.js</p></div>
+        <div class="skill-entry"><strong>Blender</strong></div>
+        <div class="skill-entry"><strong>Adobe Suite</strong><p>After Effects, Photoshop, Premiere Pro, Adobe XD</p></div>
+      </section>
+    </main>
+  </article>
+</body>
+</html>
