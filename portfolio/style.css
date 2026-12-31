@@ -543,3 +543,24 @@ ul { list-style: none; }
   font-size: 0.8rem;
   color: var(--paper-faint);
 }
+
+
+.about-inner {
+     grid-template-columns: 1fr;
+}
+
+.about-content {
+     min-width: 0;
+     width: 100%;
+}
+
+.cv-preview {
+     display: block;
+     width: 100%;
+     max-width: 794px;
+     height: 1123px;
+     margin: 1.5rem auto 0;
+     border: 1px solid var(--line);
+     background: #fff;
+     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.24);
+}
